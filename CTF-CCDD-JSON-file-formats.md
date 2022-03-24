@@ -1,4 +1,4 @@
-Data structure definitions for CFS messages are provided by CCDD exports in JSON format at the path specified by the config field `cfs:CCSDS_data_dir`. CTF's sample CFS workspace uses JSON files exported by the [CCDD tool](https://js-er-code.jsc.nasa.gov/aes/ccdd). It is recommended to use the tool to generate your files, or you may write them manually following the same format. You may also implement your own CCSDS reader by extending the class `plugins.ccsds_plugin.ccsds_interface.CCSDSInterface` to consume other formats.
+Data structure definitions for CFS messages are provided by CCDD exports in JSON format at the path specified by the config field `cfs:CCSDS_data_dir`. CTF's sample CFS workspace uses JSON files exported by the CCDD tool. It is recommended to use the tool to generate your files, or you may write them manually following the same format. You may also implement your own CCSDS reader by extending the class `plugins.ccsds_plugin.ccsds_interface.CCSDSInterface` to consume other formats.
 
 There are 6 types of JSON files handled by the default CCDD Export Reader, found in the sample workspace at `ccdd/json/`:
 
