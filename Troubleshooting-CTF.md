@@ -1,5 +1,25 @@
 If you encounter an unexpected error, test failure, or other issue with CTF, here are some steps to help identify the problem.
 
+## Best Practices
+These tips will help you avoid or spot many commonly reported issues.
+
+* CTF is developed and tested on 64-bit CentOS 7 (recommended) and is known to work well on Ubuntu and Mac OS. Other platforms including Windows, Docker, and 32-bit Linux are not officially supported.
+
+* The test scripts included in CTF are the best reference for writing your own tests. They are divided into 3 locations:
+  * `vv_tests` are the official functional tests demonstrating individual CTF requirements
+  * `functional_tests` are miscellaneous tests demonstrating various features in more complete use cases
+  * `example_tests` are more specialized use cases such as particular configurations or intentionally failing tests
+
+* New users especially are encouraged to the use the CTF editor to create and run tests, as it automates much of the syntax.
+
+* CTF test scripts and CCDD data files use standard JSON syntax. If editing either of these by hand it is recommended to use a text editor with syntax highlighting to catch misplaced characters. 
+
+* As a general rule in your test scripts, use a number when the value is a number and a string when it is not. In other words, do not wrap a raw number or other value in quotes unless it is to be interpreted as a string literal.
+
+* A `wait` of 0 (default) is almost always appropriate for telemetry and event checks. This will allow CTF to begin polling immediately after the previous instruction.
+
+* When using CTF on the command line, the optional `colorlog` Python package helps make the console output more readable. However it is not recommended for use with the CTF editor as it interferes with the editor's own formatting.
+
 ## Gathering Information
 
 First, enable debug logging in your config and run again:
@@ -47,10 +67,10 @@ Check the logs from _before_ the problem arises for anything unexpected, especia
 
 * If `RegisterCfs` fails or the first cFS instruction fails preceded by `Failed to configure CFS target(s) from config file`, there was a problem with the config file, usually in the cFS target section. Errors starting with `Config value ... does not exist or is not the right type` or `Validation error - invalid field ...` will indicate which values caused the failure. All config fields for a given CFS protocol are required even if not used, however the `[cfs]` section may be used to provide default values for other targets.
 
-* Errors starting with `Error Applying Function` usually mean that instruction parameters in `data` were invalid or missing, unless there are other errors logged immediately above.
+* Errors starting with `Error Applying Function` usually mean that instruction parameters in `data` were invalid or missing, unless there are other errors logged immediately above. Check the instruction documentation in the corresponding plugin's Readme.
 
 If these steps do not uncover the issue or something else is wrong, check the **FAQ** section near the end of the **Software User's Guide**.
 
 ## Reporting Issues
 
-If you still cannot resolve the issue or believe you have found a bug in CTF, please **enable all debug logging** and send us your full **test script, config file, output directory** (`Run_<datetime>`), and if the issue involves a certain data type or MID, the associated **CCDD JSON file(s)**. You may either [open an issue on GitHub](https://github.com/nasa/CTF/issues), or send the files to us directly depending on the content. Please be mindful of open-source vs sensitive data when attaching files.
+If you still cannot resolve the issue or believe you have found a bug in CTF, please **enable ALL debug logging** and send us your full **test script, config file, output directory** (`Run_<datetime>`), and if the issue involves a certain data type or MID, the associated **CCDD JSON file(s)**. You may either [open an issue on GitHub](https://github.com/nasa/CTF/issues), or send the files to us directly depending on the content. Please be mindful of open-source vs sensitive data when attaching files.
