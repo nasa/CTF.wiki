@@ -1,4 +1,4 @@
-If you encounter an unexpected error, test failure, or other issue with CTF, here are some steps to help identify the problem.
+If you encounter an unexpected error, test failure, or other issue with CTF, here are some steps to help identify the problem. See [Reporting Issues](#Reporting-Issues) below if you need to open a new issue. **Please do not include non-open-source technical details on GitHub.**
 
 ## Best Practices
 These tips will help you avoid or spot many commonly reported issues.
@@ -73,4 +73,5 @@ If these steps do not uncover the issue or something else is wrong, check the **
 
 ## Reporting Issues
 
-If you still cannot resolve the issue or believe you have found a bug in CTF, please **enable ALL debug logging** and send us your full **test script, config file, output directory** (`Run_<datetime>`), and if the issue involves a certain data type or MID, the associated **CCDD JSON file(s)**. You may either [open an issue on GitHub](https://github.com/nasa/CTF/issues), or send the files to us directly depending on the content. Please be mindful of open-source vs sensitive data when attaching files.
+If you still cannot resolve the issue or believe you have found a bug in CTF, please **enable ALL debug logging** as described above and send us your full **test script, config file, output directory** (`Run_<datetime>`), and if the issue involves a certain data type or MID, the associated **CCDD JSON file(s)**. You may either [open an issue on GitHub](https://github.com/nasa/CTF/issues), or send the files to us directly depending on the content.
+### Please be mindful of sensitive data when attaching files. Do not include project-specific technical details or non-open-source code snippets on Github. If these are relevant send them to us directly. ###
