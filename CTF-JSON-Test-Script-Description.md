@@ -1,6 +1,6 @@
 # cFS Test Framework JSON Test Script Format and Description
 
-Integrated tests are described using JSON input files. If you are unfamiliar with JSON, you can find a great introduction here: <https://www.w3schools.com/js/js_json_syntax.asp>.
+Integrated tests are described using JSON test scripts. If you are unfamiliar with JSON, you can find a great introduction here: <https://www.w3schools.com/js/js_json_syntax.asp>.
 
 ## Test Scripts
 
