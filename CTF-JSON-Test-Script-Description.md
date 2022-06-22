@@ -4,7 +4,7 @@ Integrated tests are described using JSON test scripts. If you are unfamiliar wi
 
 ## Test Scripts
 
-The JSON CTF input file, or **Test Script**, is comprised of a number of properties that describe the tests that will be executed. Each **Test Script** can have multiple tests, with each each testing multiple requirements. Example test scripts can be found at `examples/aspect_project/scripts` in the repo.
+The JSON CTF input file, or **Test Script**, is comprised of a number of properties that describe the tests that will be executed. Each **Test Script** can have multiple tests, with each each testing multiple requirements. Example test scripts can be found under `example_scripts` and `functional_tests` in the repo.
 
 The **Test Script** has the following properties:
 
