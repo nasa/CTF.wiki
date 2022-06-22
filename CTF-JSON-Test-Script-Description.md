@@ -1,8 +1,4 @@
-# Table of Contents
-
-[[_TOC_]]
-
-# cFS Test Framework JSON Input File Format and Description
+# cFS Test Framework JSON Test Script Format and Description
 
 Integrated tests are described using JSON input files. If you are unfamiliar with JSON, you can find a great introduction here: <https://www.w3schools.com/js/js_json_syntax.asp>.
 
