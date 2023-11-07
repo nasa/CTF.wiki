@@ -3,7 +3,7 @@ If you encounter an unexpected error, test failure, or other issue with CTF, her
 ## Best Practices
 These tips will help you avoid or spot many commonly reported issues.
 
-* CTF is developed and tested on 64-bit Oracle Linux (recommended), formerly CentOS 7, and is known to work well on Ubuntu and Mac OS. Other platforms including Windows, Docker, and 32-bit Linux are not officially supported.
+* CTF is developed and tested on 64-bit Oracle Linux 8 (recommended), formerly CentOS 7, and is known to work well on Ubuntu and Mac OS. Other platforms including Windows, Docker, and 32-bit Linux are not officially supported.
 
 * The test scripts included in CTF are the best reference for writing your own tests. They are divided into 3 locations:
   * `vv_tests` are the official functional tests demonstrating individual CTF requirements
@@ -53,13 +53,15 @@ Check the logs from _before_ the problem arises for anything unexpected, especia
 
 ## Common Issues
 
-* If the issue is new, ie the same test used to work, ensure that you are using the [latest release of CTF](https://github.com/nasa/CTF/releases), and check the release notes in the main ReadMe for any relevant changes. If you have recently updated CTF, run the upgrade script in `ctf/tools` against your test scripts and config files and note any changes that were made.
+* If CTF immediately exits due to a missing package (usually `demjson`) or other Python error, check that you have activated the CTF virtual environment (`source ./activate_ctf_env.sh`) or have installed the dependencies via Pip. It is recommended to reinstall the virtual environment (`./setup_ctf_env.sh -c`) after updating CTF or if you encounter such errors with the environment activated. If the virtual environment is active, you should see a modified prompt `(ctf_env) ...` on the console, and `which python` should return `~/ctf_env/bin/python`.
+
+* If the issue is new, ie the same test used to work, ensure that you are using the [latest release of CTF](https://github.com/nasa/CTF/releases) (indicated in the first line of CTF output), and check the release notes in the main ReadMe for any relevant changes. If you have recently updated CTF, run the upgrade script in `ctf/tools` against your test scripts and config files and note any changes that were made.
 
 * If the error happens while using the CTF Editor, try running CTF directly from the command line to see if anything changes.
 
 * If there is an error while parsing CCDD files (`ccdd_export_reader` or `ccsds_interface`) before the test starts, inspect the relevant files and compare their contents to the those provided in the sample workspace to ensure you are using the correct format and syntax.
 
-* If a verification instruction (such as `CheckEvent`) unexpectedly fails, check the logs to see if the packet was received, or if there is any error mentioning the MID. The line `Receiving Packet for Data Type: ...` will be logged the first time a packet for any given MID is successfully received; if this statement is not found no such packet was received. Also check instruction timing by comparing timestamps from the test and telemetry logs, as both the `wait` and the `verify_timeout` (or default `ctf_verification_timeout`) affect the time window for verification. Timestamps in the telemetry log are in seconds since the start of the test.
+* If a verification instruction (such as `CheckEvent`) unexpectedly fails, check the logs to see if the packet was received, or if there is any error mentioning the MID. The line `Receiving Packet for Data Type: ...` will be logged the first time a packet for any given MID is successfully received; if this statement is not found no such packet was received. Also check instruction timing by comparing timestamps from the test and telemetry logs, as both the `wait` and the `verify_timeout` (or default `ctf_verification_timeout`), and `evs_messages_clear_after_time` in the case of EVS events, affect the time window for verification. Timestamps in the telemetry log are in seconds since the start of the test. **Verification instructions often fail due to mismatched timing.** Telemetry and event checks **only** analyze messages received within the corresponding instruction's time window. 
 
 * If `EnableCfsOutput` fails (usually by timing out), verify that you are providing the right IP and port, and that cFS has started. On Linux, check for any persisting instances of cFS with `ps -aux | grep core` and kill them if necessary.
 
