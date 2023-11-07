@@ -3,7 +3,7 @@ If you encounter an unexpected error, test failure, or other issue with CTF, her
 ## Best Practices
 These tips will help you avoid or spot many commonly reported issues.
 
-* CTF is developed and tested on 64-bit CentOS 7 (recommended) and is known to work well on Ubuntu and Mac OS. Other platforms including Windows, Docker, and 32-bit Linux are not officially supported.
+* CTF is developed and tested on 64-bit Oracle Linux (recommended), formerly CentOS 7, and is known to work well on Ubuntu and Mac OS. Other platforms including Windows, Docker, and 32-bit Linux are not officially supported.
 
 * The test scripts included in CTF are the best reference for writing your own tests. They are divided into 3 locations:
   * `vv_tests` are the official functional tests demonstrating individual CTF requirements
